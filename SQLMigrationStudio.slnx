@@ -1,0 +1,23 @@
+<Solution>
+  <Folder Name="/Application/">
+    <Project Path="SQLMigration.Console/SQLMigration.Console.csproj" />
+    <Project Path="SQLMigration.WPF/SQLMigration.WPF.csproj" />
+  </Folder>
+  <Folder Name="/Documentation/">
+    <File Path="Architecture.md" />
+    <File Path="CodingStandards.md" />
+    <File Path="DevelopmentLog.md" />
+    <File Path="ReleaseNotes.md" />
+    <File Path="Requirements.md" />
+    <File Path="Roadmap.md" />
+  </Folder>
+  <Folder Name="/Libraries/">
+    <Project Path="SQLMigration.Core/SQLMigration.Core.csproj" />
+    <Project Path="SQLMigration.Infrastructure/SQLMigration.Infrastructure.csproj" />
+    <Project Path="SQLMigration.Shared/SQLMigration.Shared.csproj" />
+    <Project Path="SQLMigration.SqlServer/SQLMigration.SqlServer.csproj" />
+  </Folder>
+  <Folder Name="/Tests/">
+    <Project Path="xUnit Test Project/SQLMigration.Tests.csproj" />
+  </Folder>
+</Solution>

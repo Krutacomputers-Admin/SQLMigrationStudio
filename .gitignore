@@ -1,0 +1,24 @@
+# Visual Studio
+.vs/
+
+# Build
+bin/
+obj/
+
+# User files
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Test Results
+TestResults/
+
+# Rider
+.idea/
+
+# Logs
+Logs/
+
+# Packages
+packages/
