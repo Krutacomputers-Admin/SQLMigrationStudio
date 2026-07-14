@@ -215,9 +215,113 @@
 
             <!-- Migration -->
             <GroupBox Grid.Row="2"
-                      Header="Migration Options"
-                      Margin="0,0,0,10"
-                      Height="140"/>
+          Header="Migration Options"
+          Margin="0,0,0,10">
+
+                <Grid Margin="10">
+
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="150"/>
+                        <ColumnDefinition Width="250"/>
+                        <ColumnDefinition Width="150"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="10"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="10"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="15"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Grid.Row="0"
+                    Grid.ColumnSpan="4"
+                    Orientation="Horizontal">
+
+                        <RadioButton x:Name="rbEntireDatabase"
+                         Content="Entire Database"
+                         IsChecked="True"
+                         Margin="5"/>
+
+                        <RadioButton x:Name="rbSingleTable"
+                         Content="Single Table"
+                         Margin="20,5,5,5"/>
+
+                    </StackPanel>
+
+                    <Label Grid.Row="2"
+               Grid.Column="0"
+               Content="Table Name"
+               VerticalAlignment="Center"/>
+
+                    <TextBox Grid.Row="2"
+                 Grid.Column="1"
+                 Margin="5"
+                 x:Name="txtTableName"
+                 IsEnabled="False"/>
+
+                    <Label Grid.Row="2"
+               Grid.Column="2"
+               Content="Overwrite Mode"
+               VerticalAlignment="Center"/>
+
+                    <ComboBox Grid.Row="2"
+                  Grid.Column="3"
+                  Margin="5"
+                  x:Name="cmbOverwriteMode"
+                  SelectedIndex="0">
+
+                        <ComboBoxItem>Skip Existing</ComboBoxItem>
+                        <ComboBoxItem>Drop and Recreate</ComboBoxItem>
+                        <ComboBoxItem>Truncate and Reload</ComboBoxItem>
+
+                    </ComboBox>
+
+                    <Label Grid.Row="4"
+               Grid.Column="0"
+               Content="Connection Timeout (sec)"
+               VerticalAlignment="Center"/>
+
+                    <TextBox Grid.Row="4"
+                 Grid.Column="1"
+                 Width="80"
+                 HorizontalAlignment="Left"
+                 Margin="5"
+                 x:Name="txtTimeout"
+                 Text="15"/>
+
+                    <StackPanel Grid.Row="6"
+                    Grid.ColumnSpan="4"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Center">
+
+                        <Button x:Name="btnStartMigration"
+                    Width="160"
+                    Height="35"
+                    Margin="5"
+                    Content="Start Migration"/>
+
+                        <Button x:Name="btnCancelMigration"
+                    Width="120"
+                    Height="35"
+                    Margin="5"
+                    IsEnabled="False"
+                    Content="Cancel"/>
+
+                        <Button x:Name="btnExit"
+                    Width="100"
+                    Height="35"
+                    Margin="5"
+                    Content="Exit"/>
+
+                    </StackPanel>
+
+                </Grid>
+
+            </GroupBox>
 
             <!-- Progress -->
             <GroupBox Grid.Row="3"

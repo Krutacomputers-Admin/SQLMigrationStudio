@@ -19,12 +19,18 @@ public partial class MainWindow : Window
 
         _connectionService = connectionService;
 
+        rbEntireDatabase.Checked += MigrationMode_Checked;
+        rbSingleTable.Checked += MigrationMode_Checked;
+
         btnTestSource.Click += BtnTestSource_Click;
         btnTestTarget.Click += BtnTestTarget_Click;
-        //btnExit.Click += BtnExit_Click;
+        btnExit.Click += BtnExit_Click;
+        btnStartMigration.Click += BtnStartMigration_Click;
+
+        MigrationMode_Checked(this, new RoutedEventArgs());
     }
 
-private async void BtnTestSource_Click(object sender, RoutedEventArgs e)
+    private async void BtnTestSource_Click(object sender, RoutedEventArgs e)
 {
     var connection = new ConnectionInfo
     {
@@ -93,8 +99,148 @@ private async void BtnTestSource_Click(object sender, RoutedEventArgs e)
         }
     }
 
+    private void MigrationMode_Checked(object sender, RoutedEventArgs e)
+    {
+        txtTableName.IsEnabled = rbSingleTable.IsChecked ?? false;
+
+        if (!txtTableName.IsEnabled)
+        {
+            txtTableName.Clear();
+        }
+    }
+
     private void BtnExit_Click(object sender, RoutedEventArgs e)
     {
         Close();
+    }
+
+    private bool ValidateInput()
+    {
+        if (string.IsNullOrWhiteSpace(txtSourceServer.Text))
+        {
+            MessageBox.Show("Please enter the Source SQL Server.",
+                "Validation",
+                MessageBoxButton.OK,
+                MessageBoxImage.Warning);
+
+            txtSourceServer.Focus();
+            return false;
+        }
+
+        if (string.IsNullOrWhiteSpace(txtSourceDatabase.Text))
+        {
+            MessageBox.Show("Please enter the Source Database.",
+                "Validation",
+                MessageBoxButton.OK,
+                MessageBoxImage.Warning);
+
+            txtSourceDatabase.Focus();
+            return false;
+        }
+
+        if (string.IsNullOrWhiteSpace(txtTargetServer.Text))
+        {
+            MessageBox.Show("Please enter the Target SQL Server.",
+                "Validation",
+                MessageBoxButton.OK,
+                MessageBoxImage.Warning);
+
+            txtTargetServer.Focus();
+            return false;
+        }
+
+        if (string.IsNullOrWhiteSpace(txtTargetDatabase.Text))
+        {
+            MessageBox.Show("Please enter the Target Database.",
+                "Validation",
+                MessageBoxButton.OK,
+                MessageBoxImage.Warning);
+
+            txtTargetDatabase.Focus();
+            return false;
+        }
+
+        if (!int.TryParse(txtTimeout.Text, out int timeout) || timeout <= 0)
+        {
+            MessageBox.Show("Please enter a valid timeout.",
+                "Validation",
+                MessageBoxButton.OK,
+                MessageBoxImage.Warning);
+
+            txtTimeout.Focus();
+            return false;
+        }
+
+        if (rbSingleTable.IsChecked == true &&
+            string.IsNullOrWhiteSpace(txtTableName.Text))
+        {
+            MessageBox.Show("Please enter the table name.",
+                "Validation",
+                MessageBoxButton.OK,
+                MessageBoxImage.Warning);
+
+            txtTableName.Focus();
+            return false;
+        }
+
+        return true;
+    }
+
+    private async void BtnStartMigration_Click(object? sender, RoutedEventArgs e)
+    {
+        if (!ValidateInput())
+            return;
+
+        txtStatus.Text = "Validating connections...";
+
+        var source = new ConnectionInfo
+        {
+            ServerName = txtSourceServer.Text.Trim(),
+            DatabaseName = txtSourceDatabase.Text.Trim(),
+            UseWindowsAuthentication = rbSourceWindows.IsChecked == true,
+            UserName = txtSourceUser.Text.Trim(),
+            Password = txtSourcePassword.Password,
+            ConnectionTimeout = int.Parse(txtTimeout.Text)
+        };
+
+        var target = new ConnectionInfo
+        {
+            ServerName = txtTargetServer.Text.Trim(),
+            DatabaseName = txtTargetDatabase.Text.Trim(),
+            UseWindowsAuthentication = rbTargetWindows.IsChecked == true,
+            UserName = txtTargetUser.Text.Trim(),
+            Password = txtTargetPassword.Password,
+            ConnectionTimeout = int.Parse(txtTimeout.Text)
+        };
+
+        try
+        {
+            Mouse.OverrideCursor = Cursors.Wait;
+
+            await _connectionService.TestConnectionAsync(source);
+            await _connectionService.TestConnectionAsync(target);
+
+            MessageBox.Show(
+                "Both SQL Server connections are valid.\n\nReady to start migration.",
+                "Validation Successful",
+                MessageBoxButton.OK,
+                MessageBoxImage.Information);
+
+            txtStatus.Text = "Ready to migrate.";
+        }
+        catch (Exception ex)
+        {
+            MessageBox.Show(
+                ex.Message,
+                "Connection Error",
+                MessageBoxButton.OK,
+                MessageBoxImage.Error);
+
+            txtStatus.Text = "Validation failed.";
+        }
+        finally
+        {
+            Mouse.OverrideCursor = null;
+        }
     }
 }
