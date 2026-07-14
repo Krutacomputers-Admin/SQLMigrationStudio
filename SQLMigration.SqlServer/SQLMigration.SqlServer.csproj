@@ -13,7 +13,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Connection\" />
     <Folder Include="Metadata\" />
     <Folder Include="Migration\" />
     <Folder Include="BulkCopy\" />
