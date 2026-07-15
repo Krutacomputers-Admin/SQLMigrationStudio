@@ -1,6 +1,8 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
 using SQLMigration.Core.Interfaces;
 using SQLMigration.SqlServer.Connection;
+using SQLMigration.SqlServer.Database;
+using SQLMigration.SqlServer.Schema;
 namespace SQLMigration.WPF.Services;
 
 /// <summary>
@@ -13,6 +15,8 @@ public static class ServiceRegistration
     {
         services.AddSingleton<MainWindow>();
         services.AddSingleton<ISqlConnectionService, SqlConnectionService>();
+        services.AddSingleton<IDatabaseService, DatabaseService>();
+        services.AddSingleton<ISchemaService, SchemaService>();
 
         return services;
     }

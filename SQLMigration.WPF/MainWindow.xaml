@@ -8,107 +8,115 @@
         MinHeight="650"
         WindowStartupLocation="CenterScreen">
 
-    <DockPanel Margin="10">
-
-        <!-- Status Bar -->
-        <StatusBar DockPanel.Dock="Bottom">
-            <StatusBarItem>
-                <TextBlock Name="txtStatus"
-                           Text="Ready" />
-            </StatusBarItem>
-        </StatusBar>
-
-        <!-- Main Layout -->
-        <Grid>
+    <ScrollViewer Grid.Row="0"
+              VerticalScrollBarVisibility="Auto"
+              HorizontalScrollBarVisibility="Disabled">
+        <Grid Margin="10">
 
             <Grid.RowDefinitions>
-                <RowDefinition Height="Auto"/>
-                <RowDefinition Height="Auto"/>
-                <RowDefinition Height="Auto"/>
-                <RowDefinition Height="Auto"/>
                 <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
 
-            <!-- Source -->
-            <GroupBox Grid.Row="0"
+            <!-- Status Bar -->
+            <StatusBar Grid.Row="1">
+                <StatusBarItem>
+                    <TextBlock Name="txtStatus"
+                           Text="Ready" />
+                </StatusBarItem>
+            </StatusBar>
+
+            <!-- Main Layout -->
+            <Grid>
+
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <!-- Source -->
+                <GroupBox Grid.Row="0"
           Header="Source SQL Server"
           Margin="0,0,0,10">
 
-                <Grid Margin="10">
+                    <Grid Margin="10">
 
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="120"/>
-                        <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="120"/>
-                        <ColumnDefinition Width="*"/>
-                    </Grid.ColumnDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="120"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="120"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
 
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="10"/>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="10"/>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="15"/>
-                        <RowDefinition Height="Auto"/>
-                    </Grid.RowDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="10"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="10"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="15"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
 
-                    <Label Grid.Row="0"
+                        <Label Grid.Row="0"
                Grid.Column="0"
                VerticalAlignment="Center"
                Content="Server"/>
 
-                    <TextBox Grid.Row="0"
+                        <TextBox Grid.Row="0"
                  Grid.Column="1"
                  Margin="5"
                  Name="txtSourceServer"/>
 
-                    <Label Grid.Row="0"
+                        <Label Grid.Row="0"
                Grid.Column="2"
                VerticalAlignment="Center"
                Content="Database"/>
 
-                    <TextBox Grid.Row="0"
+                        <TextBox Grid.Row="0"
                  Grid.Column="3"
                  Margin="5"
                  Name="txtSourceDatabase"/>
 
-                    <StackPanel Grid.Row="2"
+                        <StackPanel Grid.Row="2"
                     Grid.ColumnSpan="4"
                     Orientation="Horizontal">
 
-                        <RadioButton Name="rbSourceWindows"
+                            <RadioButton Name="rbSourceWindows"
                          Margin="5"
                          IsChecked="True"
                          Content="Windows Authentication"/>
 
-                        <RadioButton Name="rbSourceSql"
+                            <RadioButton Name="rbSourceSql"
                          Margin="20,5,5,5"
                          Content="SQL Server Authentication"/>
 
-                    </StackPanel>
+                        </StackPanel>
 
-                    <Label Grid.Row="4"
+                        <Label Grid.Row="4"
                Grid.Column="0"
                VerticalAlignment="Center"
                Content="Username"/>
 
-                    <TextBox Grid.Row="4"
+                        <TextBox Grid.Row="4"
                  Grid.Column="1"
                  Margin="5"
                  Name="txtSourceUser"/>
 
-                    <Label Grid.Row="4"
+                        <Label Grid.Row="4"
                Grid.Column="2"
                VerticalAlignment="Center"
                Content="Password"/>
 
-                    <PasswordBox Grid.Row="4"
+                        <PasswordBox Grid.Row="4"
                      Grid.Column="3"
                      Margin="5"
                      Name="txtSourcePassword"/>
 
-                    <Button Grid.Row="6"
+                        <Button Grid.Row="6"
                 Grid.ColumnSpan="4"
                 Width="190"
                 Height="34"
@@ -117,90 +125,90 @@
                 Name="btnTestSource"
                 Content="Test Source Connection"/>
 
-                </Grid>
+                    </Grid>
 
-            </GroupBox>
+                </GroupBox>
 
-            <!-- Target -->
-            <GroupBox Grid.Row="1"
+                <!-- Target -->
+                <GroupBox Grid.Row="1"
           Header="Target SQL Server"
           Margin="0,0,0,10">
 
-                <Grid Margin="10">
+                    <Grid Margin="10">
 
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="120"/>
-                        <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="120"/>
-                        <ColumnDefinition Width="*"/>
-                    </Grid.ColumnDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="120"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="120"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
 
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="10"/>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="10"/>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="15"/>
-                        <RowDefinition Height="Auto"/>
-                    </Grid.RowDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="10"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="10"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="15"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
 
-                    <Label Grid.Row="0"
+                        <Label Grid.Row="0"
                Grid.Column="0"
                VerticalAlignment="Center"
                Content="Server"/>
 
-                    <TextBox Grid.Row="0"
+                        <TextBox Grid.Row="0"
                  Grid.Column="1"
                  Margin="5"
                  Name="txtTargetServer"/>
 
-                    <Label Grid.Row="0"
+                        <Label Grid.Row="0"
                Grid.Column="2"
                VerticalAlignment="Center"
                Content="Database"/>
 
-                    <TextBox Grid.Row="0"
+                        <TextBox Grid.Row="0"
                  Grid.Column="3"
                  Margin="5"
                  Name="txtTargetDatabase"/>
 
-                    <StackPanel Grid.Row="2"
+                        <StackPanel Grid.Row="2"
                     Grid.ColumnSpan="4"
                     Orientation="Horizontal">
 
-                        <RadioButton Name="rbTargetWindows"
+                            <RadioButton Name="rbTargetWindows"
                          Margin="5"
                          IsChecked="True"
                          Content="Windows Authentication"/>
 
-                        <RadioButton Name="rbTargetSql"
+                            <RadioButton Name="rbTargetSql"
                          Margin="20,5,5,5"
                          Content="SQL Server Authentication"/>
 
-                    </StackPanel>
+                        </StackPanel>
 
-                    <Label Grid.Row="4"
+                        <Label Grid.Row="4"
                Grid.Column="0"
                VerticalAlignment="Center"
                Content="Username"/>
 
-                    <TextBox Grid.Row="4"
+                        <TextBox Grid.Row="4"
                  Grid.Column="1"
                  Margin="5"
                  Name="txtTargetUser"/>
 
-                    <Label Grid.Row="4"
+                        <Label Grid.Row="4"
                Grid.Column="2"
                VerticalAlignment="Center"
                Content="Password"/>
 
-                    <PasswordBox Grid.Row="4"
+                        <PasswordBox Grid.Row="4"
                      Grid.Column="3"
                      Margin="5"
                      Name="txtTargetPassword"/>
 
-                    <Button Grid.Row="6"
+                        <Button Grid.Row="6"
                 Grid.ColumnSpan="4"
                 Width="190"
                 Height="34"
@@ -209,83 +217,83 @@
                 Name="btnTestTarget"
                 Content="Test Target Connection"/>
 
-                </Grid>
+                    </Grid>
 
-            </GroupBox>
+                </GroupBox>
 
-            <!-- Migration -->
-            <GroupBox Grid.Row="2"
+                <!-- Migration -->
+                <GroupBox Grid.Row="2"
           Header="Migration Options"
           Margin="0,0,0,10">
 
-                <Grid Margin="10">
+                    <Grid Margin="10">
 
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="150"/>
-                        <ColumnDefinition Width="250"/>
-                        <ColumnDefinition Width="150"/>
-                        <ColumnDefinition Width="*"/>
-                    </Grid.ColumnDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="150"/>
+                            <ColumnDefinition Width="250"/>
+                            <ColumnDefinition Width="150"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
 
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="10"/>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="10"/>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="15"/>
-                        <RowDefinition Height="Auto"/>
-                    </Grid.RowDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="10"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="10"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="15"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
 
-                    <StackPanel Grid.Row="0"
+                        <StackPanel Grid.Row="0"
                     Grid.ColumnSpan="4"
                     Orientation="Horizontal">
 
-                        <RadioButton x:Name="rbEntireDatabase"
+                            <RadioButton x:Name="rbEntireDatabase"
                          Content="Entire Database"
                          IsChecked="True"
                          Margin="5"/>
 
-                        <RadioButton x:Name="rbSingleTable"
+                            <RadioButton x:Name="rbSingleTable"
                          Content="Single Table"
                          Margin="20,5,5,5"/>
 
-                    </StackPanel>
+                        </StackPanel>
 
-                    <Label Grid.Row="2"
+                        <Label Grid.Row="2"
                Grid.Column="0"
                Content="Table Name"
                VerticalAlignment="Center"/>
 
-                    <TextBox Grid.Row="2"
+                        <TextBox Grid.Row="2"
                  Grid.Column="1"
                  Margin="5"
                  x:Name="txtTableName"
                  IsEnabled="False"/>
 
-                    <Label Grid.Row="2"
+                        <Label Grid.Row="2"
                Grid.Column="2"
                Content="Overwrite Mode"
                VerticalAlignment="Center"/>
 
-                    <ComboBox Grid.Row="2"
+                        <ComboBox Grid.Row="2"
                   Grid.Column="3"
                   Margin="5"
                   x:Name="cmbOverwriteMode"
                   SelectedIndex="0">
 
-                        <ComboBoxItem>Skip Existing</ComboBoxItem>
-                        <ComboBoxItem>Drop and Recreate</ComboBoxItem>
-                        <ComboBoxItem>Truncate and Reload</ComboBoxItem>
+                            <ComboBoxItem>Skip Existing</ComboBoxItem>
+                            <ComboBoxItem>Drop and Recreate</ComboBoxItem>
+                            <ComboBoxItem>Truncate and Reload</ComboBoxItem>
 
-                    </ComboBox>
+                        </ComboBox>
 
-                    <Label Grid.Row="4"
+                        <Label Grid.Row="4"
                Grid.Column="0"
                Content="Connection Timeout (sec)"
                VerticalAlignment="Center"/>
 
-                    <TextBox Grid.Row="4"
+                        <TextBox Grid.Row="4"
                  Grid.Column="1"
                  Width="80"
                  HorizontalAlignment="Left"
@@ -293,70 +301,70 @@
                  x:Name="txtTimeout"
                  Text="15"/>
 
-                    <StackPanel Grid.Row="6"
+                        <StackPanel Grid.Row="6"
                     Grid.ColumnSpan="4"
                     Orientation="Horizontal"
                     HorizontalAlignment="Center">
 
-                        <Button x:Name="btnStartMigration"
+                            <Button x:Name="btnStartMigration"
                     Width="160"
                     Height="35"
                     Margin="5"
                     Content="Start Migration"/>
 
-                        <Button x:Name="btnCancelMigration"
+                            <Button x:Name="btnCancelMigration"
                     Width="120"
                     Height="35"
                     Margin="5"
                     IsEnabled="False"
                     Content="Cancel"/>
 
-                        <Button x:Name="btnExit"
+                            <Button x:Name="btnExit"
                     Width="100"
                     Height="35"
                     Margin="5"
                     Content="Exit"/>
 
-                    </StackPanel>
+                        </StackPanel>
 
-                </Grid>
+                    </Grid>
 
-            </GroupBox>
+                </GroupBox>
 
-            <!-- Progress -->
-            <GroupBox Grid.Row="3"
+                <!-- Progress -->
+                <GroupBox Grid.Row="3"
                       Header="Progress"
                       Margin="0,0,0,10">
 
-                <StackPanel Margin="10">
+                    <StackPanel Margin="10">
 
-                    <ProgressBar Height="22"
+                        <ProgressBar Height="22"
                                  Minimum="0"
                                  Maximum="100"
                                  Value="0"/>
 
-                    <TextBlock Margin="0,8,0,0"
+                        <TextBlock Margin="0,8,0,0"
                                Text="Ready"/>
 
-                </StackPanel>
+                    </StackPanel>
 
-            </GroupBox>
+                </GroupBox>
 
-            <!-- Log -->
-            <GroupBox Grid.Row="4"
+                <!-- Log -->
+                <GroupBox Grid.Row="4"
                       Header="Log">
 
-                <TextBox Name="txtLog"
+                    <TextBox Name="txtLog"
                          Margin="10"
                          IsReadOnly="True"
                          AcceptsReturn="True"
                          VerticalScrollBarVisibility="Auto"
                          HorizontalScrollBarVisibility="Auto"/>
 
-            </GroupBox>
+                </GroupBox>
+
+            </Grid>
 
         </Grid>
-
-    </DockPanel>
-
+    </ScrollViewer>
 </Window>

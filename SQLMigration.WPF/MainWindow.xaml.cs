@@ -12,20 +12,26 @@ namespace SQLMigration.WPF;
 public partial class MainWindow : Window
 {
     private readonly ISqlConnectionService _connectionService;
-
-    public MainWindow(ISqlConnectionService connectionService)
+    private readonly IDatabaseService _databaseService;
+    private readonly ISchemaService _schemaService;
+    public MainWindow(
+        ISqlConnectionService connectionService,
+        IDatabaseService databaseService,
+        ISchemaService schemaService)
     {
         InitializeComponent();
 
         _connectionService = connectionService;
+        _databaseService = databaseService;
+        _schemaService = schemaService;
 
         rbEntireDatabase.Checked += MigrationMode_Checked;
         rbSingleTable.Checked += MigrationMode_Checked;
 
         btnTestSource.Click += BtnTestSource_Click;
         btnTestTarget.Click += BtnTestTarget_Click;
-        btnExit.Click += BtnExit_Click;
         btnStartMigration.Click += BtnStartMigration_Click;
+        btnExit.Click += BtnExit_Click;
 
         MigrationMode_Checked(this, new RoutedEventArgs());
     }
@@ -218,15 +224,31 @@ public partial class MainWindow : Window
             Mouse.OverrideCursor = Cursors.Wait;
 
             await _connectionService.TestConnectionAsync(source);
-            await _connectionService.TestConnectionAsync(target);
+            //await _connectionService.TestConnectionAsync(target);
 
-            MessageBox.Show(
-                "Both SQL Server connections are valid.\n\nReady to start migration.",
-                "Validation Successful",
-                MessageBoxButton.OK,
-                MessageBoxImage.Information);
+            txtStatus.Text = "Checking target database...";
 
-            txtStatus.Text = "Ready to migrate.";
+            await _databaseService.CreateDatabaseIfNotExistsAsync(target);
+
+            //MessageBox.Show(
+            //    "Target database is ready.\n\nThe next step is schema migration.",
+            //    "Success",
+            //    MessageBoxButton.OK,
+            //    MessageBoxImage.Information);
+
+            txtStatus.Text = "Target database ready.";
+
+            var tables = await _schemaService.GetUserTablesAsync(source);
+
+            txtLog.AppendText(
+    $"Found {tables.Count} tables.{Environment.NewLine}");
+
+            foreach (var table in tables)
+            {
+                txtLog.AppendText($"{table}{Environment.NewLine}");
+            }
+
+            txtLog.ScrollToEnd();
         }
         catch (Exception ex)
         {
