@@ -14,7 +14,6 @@
 
   <ItemGroup>
     <Folder Include="Metadata\" />
-    <Folder Include="Migration\" />
     <Folder Include="BulkCopy\" />
     <Folder Include="ScriptGeneration\" />
     <Folder Include="Validation\" />
@@ -22,6 +21,7 @@
 
   <ItemGroup>
     <PackageReference Include="Microsoft.Data.SqlClient" Version="7.0.2" />
+    <PackageReference Include="Microsoft.SqlServer.SqlManagementObjects" Version="181.25.0" />
   </ItemGroup>
 
 </Project>

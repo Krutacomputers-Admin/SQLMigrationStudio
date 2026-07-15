@@ -2,6 +2,8 @@
 using SQLMigration.Core.Interfaces;
 using SQLMigration.SqlServer.Connection;
 using SQLMigration.SqlServer.Database;
+using SQLMigration.SqlServer.Execution;
+using SQLMigration.SqlServer.Migration;
 using SQLMigration.SqlServer.Schema;
 namespace SQLMigration.WPF.Services;
 
@@ -17,6 +19,8 @@ public static class ServiceRegistration
         services.AddSingleton<ISqlConnectionService, SqlConnectionService>();
         services.AddSingleton<IDatabaseService, DatabaseService>();
         services.AddSingleton<ISchemaService, SchemaService>();
+        services.AddSingleton<ITableMigrationService, TableMigrationService>();
+        services.AddSingleton<ScriptExecutionService>();
 
         return services;
     }

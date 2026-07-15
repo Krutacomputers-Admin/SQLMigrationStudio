@@ -1,6 +1,8 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
+using Serilog;
 using SQLMigration.Core.Interfaces;
 using SQLMigration.Core.Models;
+using SQLMigration.SqlServer.Execution;
 using System.Windows;
 using System.Windows.Input;
 
@@ -14,16 +16,22 @@ public partial class MainWindow : Window
     private readonly ISqlConnectionService _connectionService;
     private readonly IDatabaseService _databaseService;
     private readonly ISchemaService _schemaService;
+    private readonly ITableMigrationService _tableMigrationService;
+    private readonly ScriptExecutionService _scriptExecutionService;
+
     public MainWindow(
         ISqlConnectionService connectionService,
         IDatabaseService databaseService,
-        ISchemaService schemaService)
+        ISchemaService schemaService,
+        ITableMigrationService tableMigrationService,
+        ScriptExecutionService scriptExecutionService)
     {
         InitializeComponent();
 
         _connectionService = connectionService;
         _databaseService = databaseService;
         _schemaService = schemaService;
+        _scriptExecutionService = scriptExecutionService;
 
         rbEntireDatabase.Checked += MigrationMode_Checked;
         rbSingleTable.Checked += MigrationMode_Checked;
@@ -34,6 +42,16 @@ public partial class MainWindow : Window
         btnExit.Click += BtnExit_Click;
 
         MigrationMode_Checked(this, new RoutedEventArgs());
+        _tableMigrationService = tableMigrationService;
+
+        txtSourceServer.Text = "103.93.16.117";
+        txtSourceDatabase.Text = "krutaco1_GMGMMP";
+        rbSourceWindows.IsChecked = false;
+        txtSourceUser.Text = "mmpdbAdmin";
+        txtSourcePassword.Password = "qD$TVa0g@uo9co9m";
+        txtTargetServer.Text = ".\\SQLEXPRESS";
+        txtTargetDatabase.Text = "krutaco1_GMGMMP";
+        rbTargetWindows.IsChecked = true;
     }
 
     private async void BtnTestSource_Click(object sender, RoutedEventArgs e)
@@ -240,6 +258,18 @@ public partial class MainWindow : Window
 
             var tables = await _schemaService.GetUserTablesAsync(source);
 
+            var scripts =
+                await _tableMigrationService.GenerateTableScriptsAsync(
+                    source,
+                    target,
+                    tables,
+                    Log);
+
+            await _scriptExecutionService.ExecuteAsync(
+                    target,
+                    scripts,
+                    Log);
+
             txtLog.AppendText(
     $"Found {tables.Count} tables.{Environment.NewLine}");
 
@@ -264,5 +294,16 @@ public partial class MainWindow : Window
         {
             Mouse.OverrideCursor = null;
         }
+    }
+
+    private void Log(string message)
+    {
+        Dispatcher.Invoke(() =>
+        {
+            txtLog.AppendText(
+                $"[{DateTime.Now:HH:mm:ss}] {message}{Environment.NewLine}");
+
+            txtLog.ScrollToEnd();
+        });
     }
 }
