@@ -21,6 +21,14 @@ public static class ServiceRegistration
         services.AddSingleton<ISchemaService, SchemaService>();
         services.AddSingleton<ITableMigrationService, TableMigrationService>();
         services.AddSingleton<ScriptExecutionService>();
+        services.AddSingleton<IDataMigrationService, DataMigrationService>();
+        services.AddSingleton<IForeignKeyMigrationService, ForeignKeyMigrationService>();
+        services.AddSingleton<IIndexMigrationService, IndexMigrationService>();
+        services.AddSingleton<ISchemaMigrationService, SchemaMigrationService>();
+        services.AddSingleton<IViewMigrationService, ViewMigrationService>();
+        services.AddSingleton<IStoredProcedureMigrationService, StoredProcedureMigrationService>();
+        services.AddSingleton<IFunctionMigrationService, FunctionMigrationService>();
+        services.AddSingleton<ITriggerMigrationService, TriggerMigrationService>();
 
         return services;
     }

@@ -3,6 +3,7 @@ using Serilog;
 using SQLMigration.Core.Interfaces;
 using SQLMigration.Core.Models;
 using SQLMigration.SqlServer.Execution;
+using SQLMigration.SqlServer.Migration;
 using System.Windows;
 using System.Windows.Input;
 
@@ -18,13 +19,29 @@ public partial class MainWindow : Window
     private readonly ISchemaService _schemaService;
     private readonly ITableMigrationService _tableMigrationService;
     private readonly ScriptExecutionService _scriptExecutionService;
+    private readonly IDataMigrationService _dataMigrationService;
+    private readonly IForeignKeyMigrationService _foreignKeyMigrationService;
+    private readonly IIndexMigrationService _indexMigrationService;
+    private readonly ISchemaMigrationService _schemaMigrationService;
+    private readonly IViewMigrationService _viewMigrationService;
+    private readonly IStoredProcedureMigrationService _storedProcedureMigrationService;
+    private readonly IFunctionMigrationService _functionMigrationService;
+    private readonly ITriggerMigrationService _triggerMigrationService;
 
     public MainWindow(
         ISqlConnectionService connectionService,
         IDatabaseService databaseService,
         ISchemaService schemaService,
         ITableMigrationService tableMigrationService,
-        ScriptExecutionService scriptExecutionService)
+        ScriptExecutionService scriptExecutionService,
+        IDataMigrationService dataMigrationService,
+        IForeignKeyMigrationService foreignKeyMigrationService,
+        IIndexMigrationService indexMigrationService,
+        ISchemaMigrationService schemaMigrationService,
+        IViewMigrationService viewMigrationService,
+        IStoredProcedureMigrationService storedProcedureMigrationService,
+        IFunctionMigrationService functionMigrationService,
+        ITriggerMigrationService triggerMigrationService)
     {
         InitializeComponent();
 
@@ -32,6 +49,14 @@ public partial class MainWindow : Window
         _databaseService = databaseService;
         _schemaService = schemaService;
         _scriptExecutionService = scriptExecutionService;
+        _dataMigrationService = dataMigrationService;
+        _foreignKeyMigrationService = foreignKeyMigrationService;
+        _indexMigrationService = indexMigrationService;
+        _schemaMigrationService = schemaMigrationService;
+        _viewMigrationService = viewMigrationService;
+        _storedProcedureMigrationService = storedProcedureMigrationService;
+        _functionMigrationService = functionMigrationService;
+        _triggerMigrationService = triggerMigrationService;
 
         rbEntireDatabase.Checked += MigrationMode_Checked;
         rbSingleTable.Checked += MigrationMode_Checked;
@@ -256,6 +281,23 @@ public partial class MainWindow : Window
 
             txtStatus.Text = "Target database ready.";
 
+            Log("Generating database schema scripts...");
+
+            var schemaScripts =
+                await _schemaMigrationService.GenerateSchemaScriptsAsync(
+                    source,
+                    target,
+                    Log);
+
+            await _scriptExecutionService.ExecuteAsync(
+                target,
+                schemaScripts,
+                Log);
+
+            Log("Database Schema migration completed.");
+
+            Log("Generating table scripts...");
+
             var tables = await _schemaService.GetUserTablesAsync(source);
 
             var scripts =
@@ -270,13 +312,130 @@ public partial class MainWindow : Window
                     scripts,
                     Log);
 
-            txtLog.AppendText(
-    $"Found {tables.Count} tables.{Environment.NewLine}");
+            Log("Tables migration completed.");
+
+            Log("Generating view scripts...");
+
+            var viewScripts =
+                await _viewMigrationService.GenerateViewScriptsAsync(
+                    source,
+                    target,
+                    Log);
+
+            await _scriptExecutionService.ExecuteAsync(
+                target,
+                viewScripts,
+                Log);
+
+            Log("View migration completed.");
+
+            Log("Generating Stored Procedure scripts...");
+
+            var procedureScripts =
+                await _storedProcedureMigrationService
+                    .GenerateStoredProcedureScriptsAsync(
+                        source,
+                        target,
+                        Log);
+
+            await _scriptExecutionService.ExecuteAsync(
+                target,
+                procedureScripts,
+                Log);
+
+            Log("Stored Procedure migration completed.");
+
+            Log("Generating Function scripts...");
+
+            var functionScripts =
+                await _functionMigrationService.GenerateFunctionScriptsAsync(
+                    source,
+                    target,
+                    Log);
+
+            await _scriptExecutionService.ExecuteAsync(
+                target,
+                functionScripts,
+                Log);
+
+            Log("Function migration completed.");
+
+            Log("Copying tables...");
 
             foreach (var table in tables)
             {
-                txtLog.AppendText($"{table}{Environment.NewLine}");
+                Log($"Copying {table}...");
+
+                await _dataMigrationService.CopyTableAsync(
+                    source,
+                    target,
+                    table,
+                    Log);
             }
+
+            Log("Copying tables completed.");
+
+            Log("Generating indexes...");
+
+            var indexScripts =
+                await _indexMigrationService.GenerateIndexScriptsAsync(
+                    source,
+                    target,
+                    Log);
+
+            await _scriptExecutionService.ExecuteAsync(
+                target,
+                indexScripts,
+                Log);
+
+            Log("Indices migration completed.");
+
+            Log("Generating foreign keys...");
+
+            var fkScripts =
+                await _foreignKeyMigrationService.GenerateForeignKeyScriptsAsync(
+                    source,
+                    target,
+                    Log);
+
+            await _scriptExecutionService.ExecuteAsync(
+                target,
+                fkScripts,
+                Log);
+
+            Log("Foriegn keys migration completed.");
+
+
+            Log("Generating Trigger scripts...");
+
+            var triggerScripts =
+                await _triggerMigrationService.GenerateTriggerScriptsAsync(
+                    source,
+                    target,
+                    Log);
+
+            await _scriptExecutionService.ExecuteAsync(
+                target,
+                triggerScripts,
+                Log);
+
+            Log("Trigger migration completed.");
+
+            txtLog.AppendText(
+                $"Found {tables.Count} tables.{Environment.NewLine}");
+
+            //foreach (var table in tables)
+            //{
+            //    txtLog.AppendText($"{table}{Environment.NewLine}");
+            //}
+
+            MessageBox.Show(
+                "Database migration completed successfully.",
+                "SQL Migration Studio",
+                MessageBoxButton.OK,
+                MessageBoxImage.Information);
+
+            txtStatus.Text = "Migration completed.";
 
             txtLog.ScrollToEnd();
         }
